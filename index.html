@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEKI Comprime — Comprimir Vídeo Online</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#1f2430}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}.logo .mark{width:34px;height:34px;border-radius:50%;background:#6c5ce7;color:#fff;display:grid;place-items:center;font-size:18px}
+.logo span{color:#6c5ce7}.dots{background:none;border:0;font-size:26px;cursor:pointer;padding:6px 10px}
+.menu{position:absolute;right:14px;top:62px;background:#fff;border:1px solid #e5e5ef;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:8px;min-width:220px;display:none}
+.menu.open{display:block}.menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;color:#1f2430;text-decoration:none;font-weight:600}
+.menu a:hover{background:#f3f1ff}.vip{background:linear-gradient(135deg,#6c5ce7,#00b894);color:#fff!important}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px;text-align:center}
+h1{font-size:clamp(30px,6vw,44px);margin:10px 0 8px}.sub{color:#444;font-size:18px;line-height:1.45;margin:0 auto 26px;max-width:560px}
+.box{border:2px dashed #b9b3e6;border-radius:18px;background:#f7f6ff;padding:28px 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#6c5ce7;color:#fff;border:0;border-radius:12px;padding:16px 26px;font-size:20px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}.max{margin:16px 0 6px;font-size:16px}.terms{color:#777;font-size:14px;line-height:1.5}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.feat{background:#fafafa;border:1px solid #eee;border-radius:14px;padding:16px 10px;font-weight:600}
+#fileName{margin-top:14px;font-weight:700;color:#6c5ce7;word-break:break-all}
+footer{text-align:center;color:#888;padding:22px;font-size:14px}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo"><div class="mark">⚡</div><div><span>GEKI</span> Comprime</div></div>
+<button class="dots" id="dots" aria-label="Menu">⋮</button>
+<nav class="menu" id="menu">
+<a href="#" class="vip" onclick="alert('GEKI VIP chegando em breve 💚');return false">⭐ GEKI VIP <span>›</span></a>
+<a href="#" onclick="alert('Comprimir vídeo: escolha um MP4 abaixo.');return false">Comprimir vídeo <span>›</span></a>
+<a href="https://hyu-geki.github.io/GEKI-Host/">GEKI Host <span>›</span></a>
+<a href="https://hyu-geki.github.io/hyu-social/">Hyu Social <span>›</span></a>
+</nav></header>
+<main>
+<h1>Comprimir Vídeo</h1>
+<p class="sub">Deixe seu vídeo bem mais leve, online e rápido, sem perder a qualidade que importa.</p>
+<div class="box">
+<input type="file" id="file" accept="video/mp4,video/*" hidden>
+<button class="btn" onclick="document.getElementById('file').click()">📄 Escolher Vídeo</button>
+<div id="fileName"></div>
+<p class="max">Tamanho máximo do arquivo 300 MB. <a href="#" onclick="alert('GEKI VIP chegando em breve 💚');return false">Seja VIP para mais</a></p>
+<p class="terms">Ao prosseguir, você confirma que detém os direitos sobre os arquivos que enviar e concorda com nossos Termos de Uso.</p>
+</div>
+<div class="feats"><div class="feat">⚡ Ultra rápido</div><div class="feat">🎬 MP4 leve</div><div class="feat">🔒 Sem cadastro</div></div>
+</main>
+<footer>© 2026 GEKI Comprime — Todos os direitos reservados</footer>
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('dots').onclick=e=>{e.stopPropagation();menu.classList.toggle('open')};
+document.onclick=()=>menu.classList.remove('open');
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+document.getElementById('fileName').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — compressão ligando em breve 💚'};
+</script></body></html>
