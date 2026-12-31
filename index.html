@@ -44,14 +44,14 @@ const menu=document.getElementById('menu');
 document.getElementById('dots').onclick=e=>{e.stopPropagation();menu.classList.toggle('open')};
 document.onclick=()=>menu.classList.remove('open');
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
-const el=document.getElementById('fileName');el.textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — comprimindo...';
+const el=document.getElementById('fileName');el.textContent=f.name+' — enviando 0%';
 const API='https://geki-comprime-api-production.up.railway.app';
 (async()=>{try{
 let r=await fetch(API+'/upload-url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,contentType:f.type||'video/mp4',fileSize:f.size})});let j=await r.json();
 await fetch(j.uploadUrl,{method:'PUT',headers:{'Content-Type':f.type||'video/mp4'},body:f});
 r=await fetch(API+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,fileSize:f.size})});j=await r.json();
 r=await fetch(API+'/compress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fileUrl:j.fileUrl})});j=await r.json();const id=j.id;
-let st;do{await new Promise(x=>setTimeout(x,3000));r=await fetch(API+'/status/'+id);st=await r.json();el.textContent='Comprimindo... '+(st.status||'')}while(st.status!=='completed'&&st.status!=='failed');
+let st;do{await new Promise(x=>setTimeout(x,3000));r=await fetch(API+'/status/'+id);st=await r.json();el.textContent='Comprimindo... '+(st.progress||st.percent||'')+'%'}while(st.status!=='completed'&&st.status!=='failed');
 if(st.status!=='completed')throw new Error('falhou');
 r=await fetch(API+'/download/'+id);j=await r.json();
 el.innerHTML='<a href="'+(j.downloadUrl||j.url)+'" download>⬇️ Baixar vídeo comprimido</a>';
