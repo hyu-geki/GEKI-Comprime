@@ -33,7 +33,7 @@ footer{text-align:center;color:#888;padding:22px;font-size:14px}
 <input type="file" id="file" accept="video/mp4,video/*" hidden>
 <button class="btn" onclick="document.getElementById('file').click()">📄 Escolher Vídeo</button>
 <div id="fileName"></div>
-<p class="max">Tamanho máximo do arquivo 300 MB. <a href="#" onclick="alert('GEKI VIP chegando em breve 💚');return false">Seja VIP para mais</a></p>
+<p class="max">Tamanho máximo do arquivo 100 MB. <a href="#" onclick="alert('GEKI VIP chegando em breve 💚');return false">Seja VIP para mais</a></p>
 <p class="terms">Ao prosseguir, você confirma que detém os direitos sobre os arquivos que enviar e concorda com nossos Termos de Uso.</p>
 </div>
 <div class="feats"><div class="feat">⚡ Ultra rápido</div><div class="feat">🎬 MP4 leve</div><div class="feat">🔒 Sem cadastro</div></div>
@@ -44,5 +44,16 @@ const menu=document.getElementById('menu');
 document.getElementById('dots').onclick=e=>{e.stopPropagation();menu.classList.toggle('open')};
 document.onclick=()=>menu.classList.remove('open');
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
-document.getElementById('fileName').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — compressão ligando em breve 💚'};
+const el=document.getElementById('fileName');el.textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — comprimindo...';
+const API='https://geki-comprime-api-production.up.railway.app';
+(async()=>{try{
+let r=await fetch(API+'/upload-url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,contentType:f.type||'video/mp4',fileSize:f.size})});let j=await r.json();
+await fetch(j.uploadUrl,{method:'PUT',headers:{'Content-Type':f.type||'video/mp4'},body:f});
+r=await fetch(API+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,fileSize:f.size})});j=await r.json();
+r=await fetch(API+'/compress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fileUrl:j.fileUrl})});j=await r.json();const id=j.id;
+let st;do{await new Promise(x=>setTimeout(x,3000));r=await fetch(API+'/status/'+id);st=await r.json();el.textContent='Comprimindo... '+(st.status||'')}while(st.status!=='completed'&&st.status!=='failed');
+if(st.status!=='completed')throw new Error('falhou');
+r=await fetch(API+'/download/'+id);j=await r.json();
+el.innerHTML='<a href="'+(j.downloadUrl||j.url)+'" download>⬇️ Baixar vídeo comprimido</a>';
+}catch(e){el.textContent='Deu erro ao comprimir. Tenta de novo 💚'}})()};
 </script></body></html>
